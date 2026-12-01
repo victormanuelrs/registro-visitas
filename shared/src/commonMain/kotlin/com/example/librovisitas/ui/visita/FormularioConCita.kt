@@ -1,0 +1,74 @@
+package com.example.librovisitas.ui.visita
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+enum class PasoFormulario { EMPRESA, DETALLES, VISITANTES }
+
+@Composable
+fun FormularioConCita(
+    viewModel: ConCitaViewModel,
+    onAviso: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var mostrarPrivacidad by remember { mutableStateOf(false) }
+
+    Column(modifier = modifier) {
+        when (viewModel.paso) {
+            PasoFormulario.EMPRESA -> PasoEmpresa(
+                estadoEmpresas = viewModel.estadoEmpresas,
+                empresa = viewModel.empresa,
+                fechas = viewModel.fechas,
+                fecha = viewModel.fecha,
+                motivo = viewModel.visita?.motivo,
+                onEmpresaSeleccionada = viewModel::onEmpresaSeleccionada,
+                onFechaSeleccionada = viewModel::onFechaSeleccionada,
+                onReintentar = viewModel::cargarEmpresas,
+                onSiguiente = viewModel::irADetalles,
+                modifier = Modifier.fillMaxHeight()
+            )
+
+            PasoFormulario.DETALLES -> PasoDetalles(
+                acompanante = viewModel.acompanante,
+                numeroVisitantes = viewModel.numeroVisitantes,
+                puedeContinuar = viewModel.puedeContinuarDetalles,
+                onAcompananteCambia = viewModel::onAcompananteCambia,
+                onNumeroVisitantesCambia = viewModel::onNumeroVisitantesCambia,
+                onVolver = { viewModel.irAPaso(PasoFormulario.EMPRESA) },
+                onSiguiente = viewModel::irAVisitantes,
+                modifier = Modifier.fillMaxHeight()
+            )
+
+            PasoFormulario.VISITANTES -> PasoVisitantes(
+                nombres = viewModel.nombres,
+                firmas = viewModel.firmas,
+                puedeEnviar = viewModel.puedeEnviar,
+                onNombreCambia = viewModel::onNombreCambia,
+                onFirmaCambia = viewModel::onFirmaCambia,
+                onVolver = { viewModel.irAPaso(PasoFormulario.DETALLES) },
+                onEnviar = { mostrarPrivacidad = true },
+                modifier = Modifier.fillMaxHeight()
+            )
+        }
+    }
+
+    if (mostrarPrivacidad) {
+        DialogoPrivacidad(
+            onCancelar = { mostrarPrivacidad = false },
+            onAceptar = {
+                mostrarPrivacidad = false
+                viewModel.enviar(
+                    onEnviada = { onAviso("¡Gracias! Tu visita se ha registrado correctamente.") },
+                    onError = { onAviso("No hemos podido registrar la visita. Por favor, avisa en recepción.") }
+                )
+            }
+        )
+    }
+}
