@@ -66,7 +66,8 @@ fun PantallaFichaVisita(
         Box(
             modifier = Modifier
                 .padding(innerPadding)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .padding(vertical = 2.dp),
             contentAlignment = Alignment.Center
         ) {
             Row(
