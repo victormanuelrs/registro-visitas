@@ -1,10 +1,10 @@
 package com.example.librovisitas.ui.visita
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -38,6 +40,7 @@ private val FormaTarjeta = RoundedCornerShape(34.dp)
 fun PantallaFichaVisita(
     modifier: Modifier = Modifier
 ) {
+    val focusManager = LocalFocusManager.current
     var modo by remember { mutableStateOf(ModoRegistro.CON_CITA) }
     var mostrarCerrarVisita by remember { mutableStateOf(false) }
     val avisos = remember { SnackbarHostState() }
@@ -67,6 +70,9 @@ fun PantallaFichaVisita(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(onTap = { focusManager.clearFocus() })
+                }
                 .padding(vertical = 2.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -93,7 +99,6 @@ fun PantallaFichaVisita(
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(22.dp),
                     modifier = Modifier
-                        .height(IntrinsicSize.Min)
                         .height(560.dp)
                         .clip(FormaTarjeta)
                         .border(1.dp, MaterialTheme.colorScheme.outline, FormaTarjeta)

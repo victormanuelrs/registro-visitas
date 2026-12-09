@@ -20,8 +20,8 @@ import com.example.librovisitas.ui.theme.gris300
 import com.example.librovisitas.ui.theme.gris400
 import com.example.librovisitas.ui.theme.textoCuerpo
 
-internal val FormaCampo = RoundedCornerShape(8.dp)   // rounded-lg
-internal val AltoCampo = 40.dp                       // h-10
+internal val FormaCampo = RoundedCornerShape(8.dp)
+internal val AltoCampo = 40.dp
 
 @Composable
 internal fun EtiquetaCampo(texto: String) {
@@ -34,8 +34,8 @@ internal fun EtiquetaCampo(texto: String) {
 }
 
 internal fun Modifier.estiloCampo(
-    activo: Boolean,               // enfocado o desplegado → halo y borde más oscuro
-    habilitado: Boolean = true     // desactivado → fondo gris
+    activo: Boolean,
+    habilitado: Boolean = true
 ): Modifier = this
     .height(AltoCampo)
     .then(
